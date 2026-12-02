@@ -186,3 +186,19 @@ aside {
   font-size: 11px;
   gap: 5px;
 }
+.home-link {
+  display: block;
+  width: fit-content;
+  margin-top: 12px;
+  color: #ffffff;
+  font-size: 12px;
+  text-decoration: none;
+  border-bottom: 1px solid #ffffff;
+  padding-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+.home-link:hover {
+  color: #479fff;
+  border-color: #479fff;
+}
