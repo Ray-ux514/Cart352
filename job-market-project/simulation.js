@@ -32,15 +32,15 @@ let totalSeekers = 0;
 
 const figures = [
   {
-    title: "Data Visual 01 / RADIAL DISTRIBUTION",
-    description: "Projected labour supply and demand",
+    title: "Data Visual 01 ",
+    description: "Supply and demand",
   },
   {
-    title: "Data Visual / TEMPORAL DISTRIBUTION",
-    description: "Annual projected flows / 2026–2035",
+    title: "Data Visual 02 ",
+    description: "Annual flows / 2026–2035",
   },
   {
-    title: "Data Visual / OPPORTUNITY NETWORK",
+    title: "Data Visual 03 ",
     description: "Illustrative relationships between seekers and openings",
   },
 ];
@@ -807,7 +807,7 @@ function drawHover() {
       ? "2026–2035"
       : activeYear;
 
-  tooltip.textContent = `${category} / ${period} / ≈ ${format(unit)} PER DOT`;
+  tooltip.textContent = `${category} / ≈ ${format(nearest.year)}`;
 
   const bounds = canvas.getBoundingClientRect();
 
@@ -850,7 +850,7 @@ function drawParticles() {
 
     const color = p.job ? BLUE : WHITE;
 
-    const size = p.job ? 0.85 + p.size * 1.75 : 0.55 + p.size * 1.65;
+    const size = p.job ? 0.85 + p.size * 0.75 : 1.55 + p.size * 2.65;
 
     ctx.fillStyle = `rgba(${color},${opacity})`;
 
