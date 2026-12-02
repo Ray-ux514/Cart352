@@ -167,7 +167,7 @@ function draw() {
     buckets[g]?.push([
       ox + xx * scale * perspective,
       oy + yy * scale * perspective,
-      p.opening ? 3.0 + p.j * 0.65 : 0.65 + p.j * 0.35,
+      p.opening ? 3.0 + p.j * 1.65 : 1.15 + p.j * 1.35,
       p.opening,
     ]);
   }
@@ -175,7 +175,7 @@ function draw() {
     ctx.fillStyle = ctx.strokeStyle = colors[g];
     ctx.lineWidth = 1.2;
     for (const p of buckets[g]) {
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = p[3] ? 0.25 : 0.85;
       ctx.beginPath();
       ctx.arc(p[0], p[1], p[2], 0, Math.PI * 2);
       if (p[3]) ctx.stroke();
