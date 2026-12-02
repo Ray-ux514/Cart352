@@ -850,7 +850,7 @@ function drawParticles() {
 
     const color = p.job ? BLUE : WHITE;
 
-    const size = p.job ? 0.85 + p.size * 0.75 : 0.55 + p.size * 0.65;
+    const size = p.job ? 0.85 + p.size * 0.75 : 1.55 + p.size * 2.65;
 
     ctx.fillStyle = `rgba(${color},${opacity})`;
 
