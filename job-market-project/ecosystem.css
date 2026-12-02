@@ -129,3 +129,37 @@ input[type="range"] {
     padding: 5px;
   }
 }
+
+#particle-legend {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0 16px;
+  font-size: 11px;
+}
+#particle-legend span {
+  display: inline-block;
+  vertical-align: middle;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+.ring {
+  border: 1.5px solid #fff;
+}
+.dot {
+  background: #fff;
+  transform: scale(0.65);
+}
+#particle-scale {
+  font-size: 10px;
+}
+aside {
+  max-height: calc(100vh - 155px);
+  overflow: auto;
+  pointer-events: auto;
+}
+button.active {
+  background: #eee;
+  color: #111;
+}
