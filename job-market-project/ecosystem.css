@@ -163,3 +163,26 @@ button.active {
   background: #eee;
   color: #111;
 }
+
+#opening-key[hidden] {
+  display: none;
+}
+#particle-legend .ring {
+  width: 12px;
+  height: 12px;
+  border-width: 1.5px;
+}
+#particle-legend .dot {
+  width: 6px;
+  height: 6px;
+  transform: none;
+  margin-left: 3px;
+  margin-right: 8px;
+}
+aside {
+  width: 220px;
+}
+#legend {
+  font-size: 11px;
+  gap: 5px;
+}
