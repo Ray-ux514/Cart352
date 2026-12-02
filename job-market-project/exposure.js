@@ -1,10 +1,3 @@
-/* =========================================
-   01. OCCUPATION DATA
-========================================= */
-
-// Demonstration values only.
-// Replace with documented research before submission.
-
 const occupations = {
   designer: {
     name: "Graphic designer",
@@ -37,10 +30,6 @@ const occupations = {
   },
 };
 
-/* =========================================
-   02. COLOURS AND DATA CATEGORIES
-========================================= */
-
 const palette = [
   "#479fff", // Automation potential
   "#e6af69", // AI-assisted tasks
@@ -48,12 +37,6 @@ const palette = [
 ];
 
 const labels = ["Automation potential", "AI-assisted tasks", "Human-led tasks"];
-
-/* =========================================
-   03. SELECTED OCCUPATION
-========================================= */
-
-// Retrieve the selected occupation from the URL.
 
 const params = new URLSearchParams(location.search);
 
@@ -63,13 +46,9 @@ let key = (
   "designer"
 ).toLowerCase();
 
-// Support the previous spelling of chef.
-
 if (key === "cheff") {
   key = "chef";
 }
-
-// Default to graphic designer if the occupation is invalid.
 
 if (!occupations[key]) {
   key =
@@ -78,17 +57,9 @@ if (!occupations[key]) {
     ) || "designer";
 }
 
-/* =========================================
-   04. GLOBAL VARIABLES
-========================================= */
-
 let agents = [];
 let stars = [];
 let scaleSize;
-
-/* =========================================
-   05. SETUP
-========================================= */
 
 function setup() {
   // Create the 3D canvas.
@@ -99,8 +70,6 @@ function setup() {
 
   pixelDensity(1);
 
-  // Populate the occupation dropdown.
-
   const select = document.getElementById("occupation");
 
   Object.entries(occupations).forEach(([k, o]) => {
@@ -108,8 +77,6 @@ function setup() {
   });
 
   select.value = key;
-
-  // Update the visualization when an occupation is selected.
 
   select.addEventListener("change", () => {
     key = select.value;
@@ -136,10 +103,6 @@ function setup() {
   updateProfile();
 }
 
-/* =========================================
-   06. UPDATE OCCUPATION PROFILE
-========================================= */
-
 function updateProfile() {
   const o = occupations[key];
 
@@ -162,42 +125,26 @@ function updateProfile() {
     )
     .join("");
 
-  // Preserve the occupation when returning to the simulation.
-
   document.getElementById("back").href =
     "simulation.html?job=" + encodeURIComponent(key);
-
-  // Assign each particle to an AI exposure category.
 
   agents.forEach((a, i) => {
     a.group = i < o.shares[0] ? 0 : i < o.shares[0] + o.shares[1] ? 1 : 2;
   });
 }
 
-/* =========================================
-   07. DRAW LOOP
-========================================= */
-
 function draw() {
   background(5, 5, 7);
-
-  // Enable camera rotation and zoom.
 
   if (mouseY > 0 && mouseY < height && !mouseIsOverControls()) {
     orbitControl(1, 1, 0.8);
   }
-
-  // Scale the visualization according to screen size.
 
   scaleSize = min(width, height) / 850;
 
   push();
 
   scale(scaleSize);
-
-  /* -----------------------------------------
-       BACKGROUND STARS
-    ----------------------------------------- */
 
   stroke(130, 140, 160, 100);
 
@@ -206,10 +153,6 @@ function draw() {
   for (const s of stars) {
     point(s.x, s.y, s.z);
   }
-
-  /* -----------------------------------------
-       ROTATING WIREFRAME CUBES
-    ----------------------------------------- */
 
   rotateY(frameCount * 0.002);
 
@@ -233,10 +176,6 @@ function draw() {
 
   pop();
 
-  /* -----------------------------------------
-       CENTRAL GEOMETRIC STRUCTURE
-    ----------------------------------------- */
-
   push();
 
   rotateY(frameCount * 0.003);
@@ -244,8 +183,6 @@ function draw() {
   rotateX(0.3);
 
   stroke(145, 150, 165, 180);
-
-  // Vertices of the central octahedron.
 
   const v = [
     [0, -95, 0],
@@ -256,8 +193,6 @@ function draw() {
     [0, 0, -95],
   ];
 
-  // Connect the vertices with lines.
-
   for (let i = 2; i < 6; i++) {
     line(...v[0], ...v[i]);
 
@@ -267,10 +202,6 @@ function draw() {
   }
 
   pop();
-
-  /* -----------------------------------------
-       UPDATE AND DISPLAY PARTICLES
-    ----------------------------------------- */
 
   for (const a of agents) {
     a.step();
@@ -283,20 +214,9 @@ function draw() {
   pop();
 }
 
-/* =========================================
-   08. INTERACTION CONTROLS
-========================================= */
-
-// Prevent camera interaction when hovering over
-// the dropdown or navigation links.
-
 function mouseIsOverControls() {
   return document.querySelector("select:hover, a:hover") !== null;
 }
-
-/* =========================================
-   09. PARTICLE CLASS
-========================================= */
 
 class Agent {
   constructor(i) {
@@ -310,11 +230,7 @@ class Agent {
   }
 
   step() {
-    // Determine the position of the particle's group.
-
     const angle = (this.group * TWO_PI) / 3 + frameCount * 0.004;
-
-    // Create a continuously moving attraction point.
 
     const target = createVector(
       cos(angle) * 145,
@@ -324,11 +240,7 @@ class Agent {
       sin(angle) * 145
     );
 
-    // Attraction force towards the target.
-
     const force = p5.Vector.sub(target, this.pos).mult(0.0015);
-
-    // Prevent particles from overlapping.
 
     for (const b of agents) {
       if (b === this) continue;
@@ -342,12 +254,6 @@ class Agent {
       }
     }
 
-    /* -----------------------------------------
-           RANDOM MOVEMENT
-        ----------------------------------------- */
-
-    // Introduce subtle unpredictable behaviour.
-
     force.add(p5.Vector.random3D().mult(0.045));
 
     this.vel.add(force).mult(0.97).limit(2.5);
@@ -360,13 +266,9 @@ class Agent {
 
     translate(this.pos.x, this.pos.y, this.pos.z);
 
-    // Retrieve the colour of the particle's category.
-
     const c = color(palette[this.group]);
 
     noFill();
-
-    // Outer glow.
 
     stroke(red(c), green(c), blue(c), 25);
 

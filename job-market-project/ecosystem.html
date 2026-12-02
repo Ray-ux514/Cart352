@@ -1,1 +1,46 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workforce Ecosystem</title><link rel="stylesheet" href="ecosystem.css"><body><canvas id="scene"></canvas><header><small>EXP_04 / CANADIAN LABOUR MARKET</small><h1>WORKFORCE<br>ECOSYSTEM.</h1><p>A generative portrait of projected labour supply and demand.</p><a href="simulation.html">← Employment simulation</a></header><aside><small>REFERENCE PERIOD</small><h2 id="period">2026–2035</h2><input id="search" placeholder="Search occupation or NOC" list="names"><datalist id="names"></datalist><div id="stats"></div><div id="legend"></div></aside><footer><nav><button data-mode="0" class="active">01 / Population</button><button data-mode="1">02 / Distribution</button><button data-mode="2">03 / Relationships</button></nav><label>2025 <input type="range" id="year" min="2025" max="2035" value="2025"> 2035 <button id="total">Period totals</button></label><p id="note"></p><small>ESDC / COPS · Projected flows, not current vacancies · Drag to rotate · Scroll to zoom</small></footer><script src="ecosystem.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Workforce Ecosystem</title
+  ><link rel="stylesheet" href="ecosystem.css" />
+  <body>
+    <canvas id="scene"></canvas>
+    <header>
+      <small>EXP_04 / CANADIAN LABOUR MARKET</small>
+      <h1>WORKFORCE<br />ECOSYSTEM.</h1>
+      <p>A generative portrait of projected labour supply and demand.</p>
+      <a href="simulation.html">← Employment simulation</a>
+    </header>
+    <aside>
+      <small>REFERENCE PERIOD</small>
+      <h2 id="period">2026–2035</h2>
+      <input
+        id="search"
+        placeholder="Search occupation or NOC"
+        list="names"
+      /><datalist id="names"></datalist>
+      <div id="stats"></div>
+      <div id="legend"></div>
+    </aside>
+    <footer>
+      <nav>
+        <button data-mode="0" class="active">01 / Population</button
+        ><button data-mode="1">02 / Distribution</button
+        ><button data-mode="2">03 / Relationships</button>
+      </nav>
+      <label
+        >2025
+        <input type="range" id="year" min="2025" max="2035" value="2025" /> 2035
+        <button id="total">Period totals</button></label
+      >
+      <p id="note"></p>
+      <small
+        >ESDC / COPS · Projected flows, not current vacancies · Drag to rotate ·
+        Scroll to zoom</small
+      >
+    </footer>
+    <script src="ecosystem.js"></script>
+  </body>
+</html>

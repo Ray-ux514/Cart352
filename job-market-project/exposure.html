@@ -1,24 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- PAGE CONFIGURATION -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>AI Exposure</title>
 
-    <!-- STYLESHEET -->
     <link rel="stylesheet" href="exposure.css" />
 
-    <!-- P5.JS LIBRARY -->
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
   </head>
 
   <body>
-    <!-- =========================================
-         01. HEADER AND OCCUPATION SELECTION
-    ========================================== -->
-
     <header>
       <small>EXP_03 // OCCUPATIONAL EXPOSURE</small>
 
@@ -26,10 +19,6 @@
 
       <select id="occupation" aria-label="Occupation"></select>
     </header>
-
-    <!-- =========================================
-         02. AI EXPOSURE DATA PANEL
-    ========================================== -->
 
     <aside>
       <small>AI EXPOSURE PROFILE</small>
@@ -39,25 +28,13 @@
       <p>Illustrative task shares — not measured data or job-loss forecasts.</p>
     </aside>
 
-    <!-- =========================================
-         03. NAVIGATION AND INTERACTION CONTROLS
-    ========================================== -->
-
     <nav>
       <a id="back" href="simulation.html"> ← Employment simulation </a>
 
       <span> DRAG · Rotate / SCROLL · Zoom </span>
     </nav>
 
-    <!-- =========================================
-         04. 3D VISUALIZATION CANVAS
-    ========================================== -->
-
     <main id="scene"></main>
-
-    <!-- =========================================
-         05. JAVASCRIPT
-    ========================================== -->
 
     <script src="exposure.js"></script>
   </body>

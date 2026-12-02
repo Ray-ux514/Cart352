@@ -87,7 +87,7 @@ h1 {
 }
 
 .intro {
-  color: #c50202;
+  color: #eeeeee;
   font-size: 11px;
   line-height: 1.9;
   max-width: 280px;
@@ -97,7 +97,7 @@ h1 {
   border: 1px solid #35383c;
   border-radius: 30px;
   padding: 10px 16px;
-  color: #c50202;
+  color: #eeeeee;
   font-size: 10px;
   letter-spacing: 1px;
 }
