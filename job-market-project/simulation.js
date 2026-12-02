@@ -45,9 +45,7 @@ const figures = [
   },
 ];
 
-// ----------------------------------------
 // DATA UTILITIES
-// ----------------------------------------
 
 function number(value) {
   const result = Number(String(value ?? "").replace(/,/g, ""));
@@ -72,9 +70,7 @@ function gaussian() {
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v);
 }
 
-// ----------------------------------------
 // LOAD OCCUPATION DATABASE
-// ----------------------------------------
 
 async function loadData() {
   try {
@@ -132,9 +128,7 @@ async function loadData() {
   }
 }
 
-// ----------------------------------------
 // SEARCH OCCUPATIONS
-// ----------------------------------------
 
 function showResults(query = "") {
   const term = query.trim().toLowerCase();
@@ -217,9 +211,7 @@ document.addEventListener("click", (event) => {
   }
 });
 
-// ----------------------------------------
 // OCCUPATION SELECTION
-// ----------------------------------------
 
 function selectOccupation(occupation) {
   activeOccupation = occupation;
@@ -305,9 +297,7 @@ function updateStatistics() {
   rebuildParticles();
 }
 
-// ----------------------------------------
 // VISUALIZATION MODES
-// ----------------------------------------
 
 document.querySelectorAll("[data-mode]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -371,9 +361,7 @@ function geometry() {
   return { left, right, cx, cy, radius };
 }
 
-// ----------------------------------------
 // PARTICLE GENERATION
-// ----------------------------------------
 
 function createParticle(job, year = null) {
   const g = geometry();
@@ -473,9 +461,7 @@ function buildNetwork() {
   }
 }
 
-// ----------------------------------------
 // TIMELINE GEOMETRY
-// ----------------------------------------
 
 function timelineGeometry(g) {
   const top = height * 0.25;
@@ -630,9 +616,7 @@ function drawTimelineGuides(g) {
   ctx.fillText(`MAX ANNUAL FLOW: ${format(t.maximum)}`, g.left, t.top - 32);
 }
 
-// ----------------------------------------
 // PARTICLE POSITIONS
-// ----------------------------------------
 
 function updateParticles(g) {
   const timeline = timelineGeometry(g);
@@ -742,9 +726,7 @@ function drawNetwork(g) {
   ctx.stroke();
 }
 
-// ----------------------------------------
 // HOVER INTERACTION
-// ----------------------------------------
 
 canvas.addEventListener("pointermove", (event) => {
   const bounds = canvas.getBoundingClientRect();
@@ -850,9 +832,7 @@ function drawHover() {
     ) + "px";
 }
 
-// ----------------------------------------
 // PARTICLE RENDERING
-// ----------------------------------------
 
 function drawParticles() {
   particles.forEach((p) => {
@@ -880,9 +860,7 @@ function drawParticles() {
   });
 }
 
-// ----------------------------------------
 // ANIMATION LOOP
-// ----------------------------------------
 
 function draw() {
   resizeCanvas();
@@ -903,9 +881,7 @@ function draw() {
   requestAnimationFrame(draw);
 }
 
-// ----------------------------------------
 // INITIALIZE
-// ----------------------------------------
 
 resizeCanvas();
 loadData();
