@@ -250,15 +250,7 @@ function selectOccupation(occupation) {
   }
 
   $("year").value = activeYear;
-
-  const job = occupation.key || occupation.name;
-
-  $("ai-link").href =
-    "exposure.html?job=" +
-    encodeURIComponent(job || occupation.noc) +
-    "&noc=" +
-    encodeURIComponent(occupation.noc);
-
+  $("ai-link").href = "./ecosystem.html";
   updateStatistics();
 }
 

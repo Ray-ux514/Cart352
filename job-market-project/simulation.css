@@ -47,7 +47,22 @@ select {
   z-index: 1;
   pointer-events: none;
 }
+.ecosystem-link {
+  display: block;
+  width: fit-content;
+  margin-top: 15px;
+  color: #ffffff;
+  font-size: 12px;
+  text-decoration: none;
+  border-bottom: 1px solid #ffffff;
+  padding-bottom: 5px;
+  transition: color 0.3s ease;
+}
 
+.ecosystem-link:hover {
+  color: #479fff;
+  border-color: #479fff;
+}
 .topbar {
   position: absolute;
   top: 5%;
