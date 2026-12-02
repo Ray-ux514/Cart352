@@ -32,15 +32,15 @@ let totalSeekers = 0;
 
 const figures = [
   {
-    title: "FIG 01 / RADIAL DISTRIBUTION",
+    title: "Data Visual 01 / RADIAL DISTRIBUTION",
     description: "Projected labour supply and demand",
   },
   {
-    title: "FIG 02 / TEMPORAL DISTRIBUTION",
+    title: "Data Visual / TEMPORAL DISTRIBUTION",
     description: "Annual projected flows / 2026–2035",
   },
   {
-    title: "FIG 03 / OPPORTUNITY NETWORK",
+    title: "Data Visual / OPPORTUNITY NETWORK",
     description: "Illustrative relationships between seekers and openings",
   },
 ];
@@ -850,7 +850,7 @@ function drawParticles() {
 
     const color = p.job ? BLUE : WHITE;
 
-    const size = p.job ? 0.85 + p.size * 0.75 : 1.55 + p.size * 2.65;
+    const size = p.job ? 0.85 + p.size * 1.75 : 0.55 + p.size * 1.65;
 
     ctx.fillStyle = `rgba(${color},${opacity})`;
 
